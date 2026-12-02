@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { StyleSheet, View, Pressable, ScrollView, Platform, Alert, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
+import { router } from 'expo-router';
 import Animated, { useSharedValue, useAnimatedStyle, withSpring, withSequence, withTiming } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -150,6 +151,7 @@ export default function WalletScreen() {
     currentUser,
     setLoginVisible,
     logout,
+    deleteAccount,
     transactions
   } = useApp();
 
@@ -211,6 +213,15 @@ export default function WalletScreen() {
     ]);
   };
 
+  const handleDeleteAccount = () =>
+    confirmAction(
+      t('profile.deleteAccount'),
+      t('profile.deleteAccountConfirm'),
+      t('profile.deleteAccount'),
+      () => void deleteAccount(),
+      true
+    );
+
   const handleDeleteListing = (id: string) =>
     confirmAction(
       t('profile.deleteConfirmTitle'),
@@ -266,6 +277,9 @@ export default function WalletScreen() {
               <ThemedText type="smallBold" themeColor="textSecondary">{t('auth.loggedInAs', { name: currentUser.name })}</ThemedText>
               <Pressable onPress={logout} style={{ marginTop: Spacing.one }}>
                 <ThemedText type="smallBold" style={{ color: '#ff6b6b' }}>{t('profile.logout')}</ThemedText>
+              </Pressable>
+              <Pressable onPress={handleDeleteAccount} style={{ marginTop: Spacing.two }} accessibilityRole="button">
+                <ThemedText type="small" themeColor="textSecondary">{t('profile.deleteAccount')}</ThemedText>
               </Pressable>
             </View>
           ) : (
@@ -369,6 +383,16 @@ export default function WalletScreen() {
                 })}
               </View>
             </View>
+
+            <Pressable
+              onPress={() => router.push('/privacy')}
+              style={({ pressed }) => [styles.linkRow, { borderTopColor: theme.backgroundSelected }, pressed && { opacity: 0.6 }]}
+              accessibilityRole="link"
+            >
+              <SymbolView tintColor={theme.text} name={{ ios: 'hand.raised.fill', android: 'privacy_tip', web: 'privacy_tip' } as any} size={16} />
+              <ThemedText type="small" style={styles.linkText}>{t('profile.privacy')}</ThemedText>
+              <SymbolView tintColor={theme.textSecondary} name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' } as any} size={14} />
+            </Pressable>
           </View>
 
           {!currentUser ? null : (
@@ -651,6 +675,17 @@ const styles = StyleSheet.create({
     height: 44,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: Spacing.three,
+    paddingTop: Spacing.three,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  linkText: {
+    flex: 1,
+    marginLeft: Spacing.two,
   },
   themeGrid: {
     flexDirection: 'row',
