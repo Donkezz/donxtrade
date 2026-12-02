@@ -181,7 +181,10 @@
     "resolveBtn": "Vybavené",
     "resolveConfirm": "Označiť ako vybavené? Inzerát zmizne z nástenky.",
     "resolveRewarded": "Vybavené. Pripísané +5 🪙",
-    "resolveNoReward": "Vybavené. Dnešný limit odmien je vyčerpaný."
+    "resolveNoReward": "Vybavené. Dnešný limit odmien je vyčerpaný.",
+    "privacy": "Ochrana súkromia",
+    "deleteAccount": "Zmazať účet",
+    "deleteAccountConfirm": "Zmaže sa tvoj e-mail, inzeráty, správy, odomknuté kontakty a história mincí. Zostatok mincí sa vráti na začiatok. Nedá sa to vrátiť."
   },
   "listingCard": {
     "priceLabel": "Cena",
@@ -289,5 +292,29 @@
       "title": "Parťák na večerný beh (Chopok / Jasná)",
       "description": "Hľadám niekoho na stredne rýchly beh okolo Vrbického plesa dnes večer. Príjemný pokec a spoločné tempo."
     }
+  },
+  "report": {
+    "button": "Nahlásiť inzerát",
+    "confirmTitle": "Nahlásiť inzerát?",
+    "confirmMessage": "Inzerát sa ti skryje. Appka zatiaľ nemá server, takže hlásenie sa nikam neodošle a nikto ho neskontroluje.",
+    "confirmBtn": "Nahlásiť a skryť"
+  },
+  "privacy": {
+    "title": "Ochrana súkromia",
+    "intro": "DonX je zatiaľ skúšobná verzia bez servera. Všetko, čo do appky zadáš, zostáva len v tomto telefóne. Nikam to neposielame, ani nám.",
+    "storedTitle": "Čo appka ukladá",
+    "storedText": "E-mail, ktorý zadáš pri prihlásení, tvoje inzeráty, správy, fotky a videá, ktoré k nim pridáš, mince a ich históriu, jazyk a vzhľad. Heslo appka neukladá ani nekontroluje.",
+    "locationTitle": "Poloha",
+    "locationText": "Appka sa na polohu pýta, len keď ťukneš na „Pri mne“ alebo vyberáš miesto na mape. Pri „Pri mne“ ju použije len na zoradenie inzerátov podľa vzdialenosti a neukladá ju. Miesto vybrané na mape sa uloží k tvojmu inzerátu.",
+    "mapsTitle": "Mapy",
+    "mapsText": "Mapu a adresu podľa súradníc poskytuje mapová služba telefónu (na iPhone Apple). Tá pritom dostane súradnice podľa vlastných pravidiel.",
+    "mediaTitle": "Fotky a fotoaparát",
+    "mediaText": "Appka vidí len fotky a videá, ktoré si vyberieš. Fotoaparát používa len na odfotenie k inzerátu. Mikrofón nepoužíva.",
+    "noneTitle": "Čo appka nerobí",
+    "noneText": "Žiadna reklama, žiadne sledovanie, žiadna analytika a žiadne predávanie údajov.",
+    "deleteTitle": "Zmazanie údajov",
+    "deleteText": "V profile cez „Zmazať účet“ vymažeš všetko, čo appka o tebe uložila. Údaje zmiznú aj odinštalovaním appky.",
+    "changesTitle": "Zmeny",
+    "changesText": "Keď DonX dostane server a inzeráty uvidia aj iní ľudia, tieto zásady sa zmenia. Aktuálne znenie nájdeš vždy tu v profile."
   }
 }

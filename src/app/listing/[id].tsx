@@ -1,7 +1,7 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ListingCard } from '@/components/ListingCard';
 import { ThemedText } from '@/components/themed-text';
@@ -19,7 +19,7 @@ export default function ListingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation();
   const theme = useTheme();
-  const { listings, unlockedListings } = useApp();
+  const { listings, unlockedListings, reportListing } = useApp();
 
   const listing = listings.find((item) => item.id === id);
 
@@ -53,6 +53,20 @@ export default function ListingDetailScreen() {
     );
   }
 
+  const confirmReport = () =>
+    Alert.alert(t('report.confirmTitle'), t('report.confirmMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('report.confirmBtn'),
+        style: 'destructive',
+        onPress: () => {
+          // Leave first: once hidden, this screen would flash its "not found" state.
+          router.back();
+          void reportListing(listing.id);
+        },
+      },
+    ]);
+
   return (
     <ThemedView style={styles.container}>
       <Stack.Screen
@@ -69,6 +83,22 @@ export default function ListingDetailScreen() {
         ]}
       >
         <ListingCard listing={listing} isUnlocked={unlockedListings.includes(listing.id)} />
+        {!listing.isMine && (
+          <Pressable
+            onPress={confirmReport}
+            style={({ pressed }) => [styles.reportBtn, pressed && { opacity: 0.6 }]}
+            accessibilityRole="button"
+          >
+            <SymbolView
+              tintColor={theme.textSecondary}
+              name={{ ios: 'flag', android: 'flag', web: 'flag' }}
+              size={14}
+            />
+            <ThemedText type="small" themeColor="textSecondary" style={styles.reportText}>
+              {t('report.button')}
+            </ThemedText>
+          </Pressable>
+        )}
       </ScrollView>
     </ThemedView>
   );
@@ -83,6 +113,17 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
+  },
+  reportBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    marginTop: Spacing.four,
+    padding: Spacing.two,
+  },
+  reportText: {
+    marginLeft: Spacing.one,
+    flexShrink: 1,
   },
   missing: {
     flex: 1,

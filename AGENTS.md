@@ -142,6 +142,12 @@ TestFlight ide interným testerom, App Store komukoľvek.
   okno a chat to používateľovi priamo hovoria. Chat preto nikde nesmie sľubovať,
   že je „bezpečný“ alebo „zabezpečený“. Zarábanie mincí za *potvrdenú dohodu* sa nedá postaviť
   poctivo, kým obe strany nie sú dve rôzne zariadenia: najprv backend.
+- **Pred App Store** (nie TestFlight) treba: server; zásady ochrany súkromia na
+  verejnej URL s menom a kontaktom prevádzkovateľa (v appke sú len na obrazovke
+  `src/app/privacy.tsx` a opisujú stav bez servera — so serverom ich prepíš);
+  „Nahlásiť inzerát“, ktoré hlásenie naozaj odošle a niekto ho rieši (teraz len
+  skryje inzerát na tomto telefóne); blokovanie používateľa; a „Zmazať účet“,
+  ktoré zmaže aj dáta na serveri.
 - Ekonomika mincí žije v `src/constants/economy.ts`. Tie isté čísla sú aj
   v textoch (`gamification.*`, `profile.boost*`), lebo každý jazyk ich píše
   po svojom — pri zmene hodnoty uprav všetkých šesť locale súborov, inak úvodné
