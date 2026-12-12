@@ -28,6 +28,7 @@ function InnerLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="listing/[id]" options={{ headerShown: true }} />
+        <Stack.Screen name="privacy" options={{ headerShown: true }} />
       </Stack>
       <LoginModal />
     </ThemeProvider>

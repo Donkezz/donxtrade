@@ -181,7 +181,10 @@
     "resolveBtn": "Erledigt",
     "resolveConfirm": "Als erledigt markieren? Die Anzeige verschwindet von der Pinnwand.",
     "resolveRewarded": "Erledigt. +5 🪙 gutgeschrieben",
-    "resolveNoReward": "Erledigt. Das heutige Belohnungslimit ist ausgeschöpft."
+    "resolveNoReward": "Erledigt. Das heutige Belohnungslimit ist ausgeschöpft.",
+    "privacy": "Datenschutz",
+    "deleteAccount": "Konto löschen",
+    "deleteAccountConfirm": "Gelöscht werden deine E-Mail-Adresse, Anzeigen, Nachrichten, freigeschalteten Kontakte und dein Münzverlauf. Dein Münzstand wird auf den Anfangswert zurückgesetzt. Das lässt sich nicht rückgängig machen."
   },
   "listingCard": {
     "priceLabel": "Preis",
@@ -289,5 +292,29 @@
       "title": "Laufpartner für einen Abendlauf (Chopok / Jasná)",
       "description": "Ich suche jemanden für einen Lauf im mittleren Tempo rund um den Vrbické pleso heute Abend. Nettes Gespräch und gemeinsames Tempo."
     }
+  },
+  "report": {
+    "button": "Anzeige melden",
+    "confirmTitle": "Anzeige melden?",
+    "confirmMessage": "Die Anzeige wird für dich ausgeblendet. Die App hat noch keinen Server, daher wird die Meldung nirgendwohin gesendet und von niemandem geprüft.",
+    "confirmBtn": "Melden und ausblenden"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "intro": "DonX ist noch eine Testversion ohne Server. Alles, was du eingibst, bleibt nur auf diesem Telefon. Nichts wird irgendwohin gesendet, auch nicht an uns.",
+    "storedTitle": "Was die App speichert",
+    "storedText": "Die E-Mail-Adresse, die du bei der Anmeldung eingibst, deine Anzeigen, Nachrichten, die Fotos und Videos dazu, deine Münzen und ihren Verlauf sowie Sprache und Erscheinungsbild. Das Passwort speichert und prüft die App nicht.",
+    "locationTitle": "Standort",
+    "locationText": "Die App fragt nur nach deinem Standort, wenn du auf „In der Nähe“ tippst oder einen Ort auf der Karte wählst. Bei „In der Nähe“ wird er nur zum Sortieren der Anzeigen nach Entfernung verwendet und nicht gespeichert. Ein auf der Karte gewählter Ort wird mit deiner Anzeige gespeichert.",
+    "mapsTitle": "Karten",
+    "mapsText": "Die Karte und die Adresse zu Koordinaten liefert der Kartendienst des Telefons (auf dem iPhone Apple), der die Koordinaten dabei nach eigenen Regeln erhält.",
+    "mediaTitle": "Fotos und Kamera",
+    "mediaText": "Die App sieht nur die Fotos und Videos, die du selbst auswählst. Die Kamera nutzt sie nur für ein Foto zur Anzeige. Das Mikrofon nutzt sie nicht.",
+    "noneTitle": "Was die App nicht tut",
+    "noneText": "Keine Werbung, kein Tracking, keine Analyse und kein Verkauf von Daten.",
+    "deleteTitle": "Daten löschen",
+    "deleteText": "„Konto löschen“ im Profil löscht alles, was die App über dich gespeichert hat. Auch beim Deinstallieren der App verschwinden die Daten.",
+    "changesTitle": "Änderungen",
+    "changesText": "Sobald DonX einen Server bekommt und andere Menschen Anzeigen sehen, ändern sich diese Hinweise. Die aktuelle Fassung findest du immer hier im Profil."
   }
 }

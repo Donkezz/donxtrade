@@ -181,7 +181,10 @@
     "resolveBtn": "Elintézve",
     "resolveConfirm": "Elintézettnek jelölöd? A hirdetés lekerül a faliújságról.",
     "resolveRewarded": "Elintézve. Jóváírva: +5 🪙",
-    "resolveNoReward": "Elintézve. A mai jutalomkeret elfogyott."
+    "resolveNoReward": "Elintézve. A mai jutalomkeret elfogyott.",
+    "privacy": "Adatvédelem",
+    "deleteAccount": "Fiók törlése",
+    "deleteAccountConfirm": "Törlődik az e-mail-címed, a hirdetéseid, az üzeneteid, a feloldott kapcsolatok és az érmetörténet. Az érmeegyenleg visszaáll a kezdőértékre. Ez nem vonható vissza."
   },
   "listingCard": {
     "priceLabel": "Ár",
@@ -289,5 +292,29 @@
       "title": "Futótárs esti futáshoz (Chopok / Jasná)",
       "description": "Valakit keresek közepes tempójú futáshoz a Vrbické pleso körül ma este. Kellemes beszélgetés és közös tempó."
     }
+  },
+  "report": {
+    "button": "Hirdetés jelentése",
+    "confirmTitle": "Jelented a hirdetést?",
+    "confirmMessage": "A hirdetés el lesz rejtve előled. Az alkalmazásnak még nincs szervere, így a jelentés nem jut el sehová, és senki sem ellenőrzi.",
+    "confirmBtn": "Jelentés és elrejtés"
+  },
+  "privacy": {
+    "title": "Adatvédelem",
+    "intro": "A DonX egyelőre szerver nélküli tesztverzió. Minden, amit beírsz, csak ezen a telefonon marad. Semmit sem küldünk sehová, nekünk sem.",
+    "storedTitle": "Mit tárol az alkalmazás",
+    "storedText": "A bejelentkezéskor megadott e-mail-címet, a hirdetéseidet, az üzeneteidet, a hozzájuk adott fotókat és videókat, az érméidet és azok történetét, valamint a nyelvet és a megjelenést. A jelszót az alkalmazás nem tárolja és nem ellenőrzi.",
+    "locationTitle": "Helyzet",
+    "locationText": "Az alkalmazás csak akkor kéri a helyzetedet, ha a „Közelben” gombra koppintasz, vagy helyet választasz a térképen. A „Közelben” esetén csak a hirdetések távolság szerinti rendezésére használja, és nem tárolja. A térképen választott hely a hirdetésedhez mentődik.",
+    "mapsTitle": "Térképek",
+    "mapsText": "A térképet és a koordinátákhoz tartozó címet a telefon térképszolgáltatása adja (iPhone-on az Apple), amely ehhez a saját szabályai szerint megkapja a koordinátákat.",
+    "mediaTitle": "Fotók és kamera",
+    "mediaText": "Az alkalmazás csak azokat a fotókat és videókat látja, amelyeket te választasz ki. A kamerát csak hirdetésfotó készítésére használja. A mikrofont nem használja.",
+    "noneTitle": "Amit az alkalmazás nem csinál",
+    "noneText": "Nincs reklám, nincs követés, nincs analitika és nincs adateladás.",
+    "deleteTitle": "Adatok törlése",
+    "deleteText": "A profilban a „Fiók törlése” mindent töröl, amit az alkalmazás rólad tárolt. Az alkalmazás eltávolításával is eltűnnek az adatok.",
+    "changesTitle": "Változások",
+    "changesText": "Amikor a DonX szervert kap, és mások is látják a hirdetéseket, ez a tájékoztató megváltozik. Az aktuális változatot mindig itt találod a profilban."
   }
 }

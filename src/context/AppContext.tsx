@@ -95,6 +95,10 @@ interface AppContextType {
   setAppLanguage: (lang: string) => Promise<void>;
   setAppTheme: (theme: 'light' | 'dark' | 'system') => Promise<void>;
   resetAllData: () => Promise<void>;
+  /** Hides a listing the user reported. There is no server yet, so the report goes nowhere else. */
+  reportListing: (id: string) => Promise<void>;
+  /** Signs out and erases everything the app stored about the user. Language and theme stay. */
+  deleteAccount: () => Promise<void>;
   toggleLike: (listingId: string) => Promise<void>;
   
   // Auth
@@ -118,7 +122,20 @@ const STORAGE_KEYS = {
   LANGUAGE: '@donx_language',
   THEME: '@donx_theme',
   USER: '@donx_user',
+  HIDDEN: '@donx_hidden',
 };
+
+const SUPPORTED_LANGUAGES = ['sk', 'en', 'pl', 'hu', 'uk', 'de'];
+
+/**
+ * First of the phone's preferred languages that the app has. Someone whose phone
+ * is set to Italian, then German, gets German; with no match at all, English,
+ * which more people read than Slovak.
+ */
+const deviceLanguage = () =>
+  Localization.getLocales()
+    .map((locale) => locale.languageCode)
+    .find((code): code is string => !!code && SUPPORTED_LANGUAGES.includes(code)) ?? 'en';
 
 const getInitialListings = (): Listing[] => {
   const now = Date.now();
@@ -263,6 +280,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [unlockedListings, setUnlockedListings] = useState<string[]>([]);
   const [walletBalance, setWalletBalance] = useState<number>(ECONOMY.startingCoins);
   const [chats, setChats] = useState<ChatConversation[]>([]);
+  const [hiddenListings, setHiddenListings] = useState<string[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [lastClaimedBonus, setLastClaimedBonus] = useState<string | null>(null);
   
@@ -294,6 +312,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const storedLanguage = await AsyncStorage.getItem(STORAGE_KEYS.LANGUAGE);
         const storedTheme = await AsyncStorage.getItem(STORAGE_KEYS.THEME);
         const storedUser = await AsyncStorage.getItem(STORAGE_KEYS.USER);
+        const storedHidden = await AsyncStorage.getItem(STORAGE_KEYS.HIDDEN);
 
         const initialListings = getInitialListings();
 
@@ -339,16 +358,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setTransactions([]);
         }
 
-        // Initialize Language
-        // First of the phone's preferred languages that the app has. Someone whose phone
-        // is set to Italian, then German, gets German; with no match at all, English,
-        // which more people read than Slovak.
-        const supported = ['sk', 'en', 'pl', 'hu', 'uk', 'de'];
-        const deviceLanguage = Localization.getLocales()
-          .map((locale) => locale.languageCode)
-          .find((code): code is string => !!code && supported.includes(code));
+        if (storedHidden) {
+          setHiddenListings(JSON.parse(storedHidden));
+        }
+
         const supportedLanguage =
-          storedLanguage && supported.includes(storedLanguage) ? storedLanguage : deviceLanguage ?? 'en';
+          storedLanguage && SUPPORTED_LANGUAGES.includes(storedLanguage) ? storedLanguage : deviceLanguage();
         
         setAppLanguageState(supportedLanguage);
         await i18n.changeLanguage(supportedLanguage);
@@ -762,34 +777,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
-  // Action: Reset Data
+  /** Erases what the user made and earned. Preferences survive only when asked to. */
+  const clearData = async (keepPreferences: boolean) => {
+    await AsyncStorage.multiRemove([
+      STORAGE_KEYS.LISTINGS,
+      STORAGE_KEYS.UNLOCKED,
+      STORAGE_KEYS.BALANCE,
+      STORAGE_KEYS.CHATS,
+      STORAGE_KEYS.LAST_BONUS,
+      STORAGE_KEYS.TRANSACTIONS,
+      STORAGE_KEYS.HIDDEN,
+      ...(keepPreferences ? [] : [STORAGE_KEYS.LANGUAGE, STORAGE_KEYS.THEME]),
+    ]);
+
+    const initialListings = getInitialListings();
+
+    setListings(initialListings);
+    setUnlockedListings([]);
+    setWalletBalance(ECONOMY.startingCoins);
+    setChats([]);
+    setTransactions([]);
+    setLastClaimedBonus(null);
+    setHiddenListings([]);
+    if (!keepPreferences) {
+      const language = deviceLanguage();
+      setAppLanguageState(language);
+      setAppThemeState('system');
+      await i18n.changeLanguage(language);
+    }
+
+    await AsyncStorage.setItem(STORAGE_KEYS.LISTINGS, JSON.stringify(initialListings));
+    await AsyncStorage.setItem(STORAGE_KEYS.BALANCE, String(ECONOMY.startingCoins));
+  };
+
+  // Action: Reset Data (for testers; keeps the sign-in)
   const resetAllData = async () => {
     try {
-      await AsyncStorage.removeItem(STORAGE_KEYS.LISTINGS);
-      await AsyncStorage.removeItem(STORAGE_KEYS.UNLOCKED);
-      await AsyncStorage.removeItem(STORAGE_KEYS.BALANCE);
-      await AsyncStorage.removeItem(STORAGE_KEYS.CHATS);
-      await AsyncStorage.removeItem(STORAGE_KEYS.LAST_BONUS);
-      await AsyncStorage.removeItem(STORAGE_KEYS.TRANSACTIONS);
-      await AsyncStorage.removeItem(STORAGE_KEYS.LANGUAGE);
-      await AsyncStorage.removeItem(STORAGE_KEYS.THEME);
-      
-      const initialListings = getInitialListings();
-
-      setListings(initialListings);
-      setUnlockedListings([]);
-      setWalletBalance(ECONOMY.startingCoins);
-      setChats([]);
-      setTransactions([]);
-      setLastClaimedBonus(null);
-      setAppLanguageState('sk');
-      setAppThemeState('system');
-      await i18n.changeLanguage('sk');
-      
-      await AsyncStorage.setItem(STORAGE_KEYS.LISTINGS, JSON.stringify(initialListings));
-      await AsyncStorage.setItem(STORAGE_KEYS.BALANCE, String(ECONOMY.startingCoins));
+      await clearData(false);
     } catch (error) {
       console.error('Failed to reset state:', error);
+    }
+  };
+
+  const deleteAccount = async () => {
+    try {
+      await clearData(true);
+      await logout();
+    } catch (error) {
+      console.error('Failed to delete account:', error);
+    }
+  };
+
+  const reportListing = async (id: string) => {
+    try {
+      const updated = hiddenListings.includes(id) ? hiddenListings : [...hiddenListings, id];
+      setHiddenListings(updated);
+      await AsyncStorage.setItem(STORAGE_KEYS.HIDDEN, JSON.stringify(updated));
+    } catch (error) {
+      console.error('Failed to hide listing:', error);
     }
   };
 
@@ -797,17 +842,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // display concern, so the stored copy is left alone and only what the screens receive is swapped.
   const localizedListings = useMemo(
     () =>
-      listings.map((item) =>
-        item.isDemo
-          ? {
-              ...item,
-              title: i18n.t(`demo.${item.id}.title`, { defaultValue: item.title }),
-              description: i18n.t(`demo.${item.id}.description`, { defaultValue: item.description }),
-            }
-          : item
-      ),
+      listings
+        .filter((item) => !hiddenListings.includes(item.id))
+        .map((item) =>
+          item.isDemo
+            ? {
+                ...item,
+                title: i18n.t(`demo.${item.id}.title`, { defaultValue: item.title }),
+                description: i18n.t(`demo.${item.id}.description`, { defaultValue: item.description }),
+              }
+            : item
+        ),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the language is what changes the output
-    [listings, i18nHook.language]
+    [listings, hiddenListings, i18nHook.language]
   );
 
   return (
@@ -833,6 +880,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAppLanguage,
         setAppTheme,
         resetAllData,
+        reportListing,
+        deleteAccount,
         toggleLike,
         currentUser,
         login,

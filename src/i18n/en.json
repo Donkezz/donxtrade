@@ -181,7 +181,10 @@
     "resolveBtn": "Mark as done",
     "resolveConfirm": "Mark as done? The listing will leave the board.",
     "resolveRewarded": "Marked as done. +5 🪙 added",
-    "resolveNoReward": "Marked as done. Today's reward limit is used up."
+    "resolveNoReward": "Marked as done. Today's reward limit is used up.",
+    "privacy": "Privacy",
+    "deleteAccount": "Delete account",
+    "deleteAccountConfirm": "This deletes your email, listings, messages, unlocked contacts and coin history. Your coin balance goes back to the start. This cannot be undone."
   },
   "listingCard": {
     "priceLabel": "Price",
@@ -289,5 +292,29 @@
       "title": "Running buddy for an evening run (Chopok / Jasná)",
       "description": "Looking for someone for a medium-pace run around Vrbické pleso this evening. A nice chat and a shared pace."
     }
+  },
+  "report": {
+    "button": "Report listing",
+    "confirmTitle": "Report this listing?",
+    "confirmMessage": "The listing will be hidden for you. The app has no server yet, so the report is not sent anywhere and nobody reviews it.",
+    "confirmBtn": "Report and hide"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "DonX is still a test version with no server. Everything you enter stays on this phone only. Nothing is sent anywhere, not even to us.",
+    "storedTitle": "What the app stores",
+    "storedText": "The email you enter when signing in, your listings, messages, the photos and videos you add to them, your coins and their history, and your language and appearance. The app does not store or check your password.",
+    "locationTitle": "Location",
+    "locationText": "The app asks for your location only when you tap “Near me” or pick a place on the map. For “Near me” it is used only to sort listings by distance and is not stored. A place you pick on the map is saved with your listing.",
+    "mapsTitle": "Maps",
+    "mapsText": "The map and the address for a set of coordinates come from the phone's map service (Apple on iPhone), which receives the coordinates under its own rules.",
+    "mediaTitle": "Photos and camera",
+    "mediaText": "The app sees only the photos and videos you pick yourself. It uses the camera only to take a photo for a listing. It does not use the microphone.",
+    "noneTitle": "What the app does not do",
+    "noneText": "No ads, no tracking, no analytics and no selling of data.",
+    "deleteTitle": "Deleting your data",
+    "deleteText": "“Delete account” in your profile erases everything the app stored about you. Uninstalling the app removes the data too.",
+    "changesTitle": "Changes",
+    "changesText": "When DonX gets a server and other people can see listings, this policy will change. The current version is always here in your profile."
   }
 }

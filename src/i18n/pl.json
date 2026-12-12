@@ -181,7 +181,10 @@
     "resolveBtn": "Załatwione",
     "resolveConfirm": "Oznaczyć jako załatwione? Ogłoszenie zniknie z tablicy.",
     "resolveRewarded": "Załatwione. Dodano +5 🪙",
-    "resolveNoReward": "Załatwione. Dzisiejszy limit nagród wykorzystany."
+    "resolveNoReward": "Załatwione. Dzisiejszy limit nagród wykorzystany.",
+    "privacy": "Prywatność",
+    "deleteAccount": "Usuń konto",
+    "deleteAccountConfirm": "Zostaną usunięte twój e-mail, ogłoszenia, wiadomości, odblokowane kontakty i historia monet. Saldo monet wróci do początkowego. Tego nie można cofnąć."
   },
   "listingCard": {
     "priceLabel": "Cena",
@@ -289,5 +292,29 @@
       "title": "Partner do biegania wieczorem (Chopok / Jasná)",
       "description": "Szukam kogoś na bieg w średnim tempie wokół Vrbickiego Plesa dziś wieczorem. Miła rozmowa i wspólne tempo."
     }
+  },
+  "report": {
+    "button": "Zgłoś ogłoszenie",
+    "confirmTitle": "Zgłosić ogłoszenie?",
+    "confirmMessage": "Ogłoszenie zostanie dla ciebie ukryte. Aplikacja nie ma jeszcze serwera, więc zgłoszenie nigdzie nie trafia i nikt go nie sprawdza.",
+    "confirmBtn": "Zgłoś i ukryj"
+  },
+  "privacy": {
+    "title": "Prywatność",
+    "intro": "DonX to na razie wersja testowa bez serwera. Wszystko, co wpiszesz, zostaje tylko w tym telefonie. Niczego nigdzie nie wysyłamy, nawet do nas.",
+    "storedTitle": "Co zapisuje aplikacja",
+    "storedText": "E-mail podany przy logowaniu, twoje ogłoszenia, wiadomości, dodane do nich zdjęcia i filmy, monety i ich historię, język i wygląd. Aplikacja nie zapisuje ani nie sprawdza hasła.",
+    "locationTitle": "Lokalizacja",
+    "locationText": "Aplikacja prosi o lokalizację tylko wtedy, gdy stukniesz „W pobliżu” albo wybierasz miejsce na mapie. Przy „W pobliżu” służy tylko do sortowania ogłoszeń według odległości i nie jest zapisywana. Miejsce wybrane na mapie zapisuje się przy twoim ogłoszeniu.",
+    "mapsTitle": "Mapy",
+    "mapsText": "Mapę i adres dla współrzędnych dostarcza usługa map w telefonie (na iPhonie Apple), która otrzymuje przy tym współrzędne na własnych zasadach.",
+    "mediaTitle": "Zdjęcia i aparat",
+    "mediaText": "Aplikacja widzi tylko zdjęcia i filmy, które wybierzesz. Aparatu używa tylko do zrobienia zdjęcia do ogłoszenia. Nie używa mikrofonu.",
+    "noneTitle": "Czego aplikacja nie robi",
+    "noneText": "Żadnych reklam, śledzenia, analityki ani sprzedawania danych.",
+    "deleteTitle": "Usuwanie danych",
+    "deleteText": "„Usuń konto” w profilu kasuje wszystko, co aplikacja o tobie zapisała. Dane znikają też po odinstalowaniu aplikacji.",
+    "changesTitle": "Zmiany",
+    "changesText": "Gdy DonX dostanie serwer i ogłoszenia zobaczą inni ludzie, te zasady się zmienią. Aktualną wersję zawsze znajdziesz tutaj w profilu."
   }
 }
